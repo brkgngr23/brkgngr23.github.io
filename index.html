@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plakadan Kelime Bulmaca</title>
+<meta name="description" content="Türk trafik plakalarından ilham alan hızlı ve eğlenceli bir kelime bulmaca oyunu. 60.000'den fazla Türkçe kelime, Türkiye geneli skor sıralaması.">
+<meta property="og:title" content="Plakadan Kelime Bulmaca">
+<meta property="og:description" content="Plakanın orta harflerine uyan Türkçe kelimeyi bul, puanını topla, Türkiye sıralamasında yerini al.">
+<meta property="og:image" content="icon.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  :root {
+    --primary: #006591;
+    --primary-light: #0ea5e9;
+    --secondary: #006c49;
+    --secondary-light: #6cf8bb;
+    --bg: #f8f9ff;
+    --surface: #ffffff;
+    --ink: #0b1c30;
+    --ink-soft: #3e4850;
+    --outline: #d3e4fe;
+    --radius: 1.25rem;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 60px; }
+
+  .hero {
+    text-align: center;
+    padding: 56px 20px 40px;
+    background: linear-gradient(180deg, #eaf6ff 0%, var(--bg) 100%);
+  }
+  .hero img {
+    width: 128px; height: 128px;
+    border-radius: 28px;
+    box-shadow: 0 12px 32px rgba(0,101,145,0.28);
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 0 0 10px;
+    color: var(--primary);
+    letter-spacing: -0.01em;
+  }
+  .hero p.tagline {
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 26px;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.02rem;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 8px 20px rgba(0,101,145,0.32);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius);
+    padding: 28px 26px;
+    margin-top: 22px;
+  }
+  .card h2 {
+    font-size: 1.05rem;
+    margin: 0 0 14px;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 800;
+  }
+  .card p { line-height: 1.7; color: var(--ink); margin: 0 0 10px; }
+
+  ul.features {
+    list-style: none;
+    margin: 0; padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  ul.features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    background: #eff4ff;
+    border-radius: 0.75rem;
+    padding: 12px 14px;
+  }
+  ul.features li .dot {
+    flex-shrink: 0;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--secondary-light);
+    margin-top: 6px;
+    box-shadow: 0 0 0 3px rgba(108,248,187,0.25);
+  }
+  @media (max-width: 520px) {
+    ul.features { grid-template-columns: 1fr; }
+  }
+
+  .plate-demo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 8px 0 4px;
+  }
+  .plate {
+    display: flex;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(11,28,48,0.15);
+    border: 2px solid var(--outline);
+  }
+  .plate .strip {
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 10px 12px;
+  }
+  .plate .body {
+    background: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 18px;
+    font-weight: 800;
+    font-size: 1.2rem;
+  }
+  .plate .body .mid { color: var(--primary-light); }
+
+  footer {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--outline);
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+    line-height: 1.8;
+  }
+  footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="hero">
+    <img src="icon.png" alt="Plakadan Kelime Bulmaca uygulama simgesi">
+    <h1>Plakadan Kelime Bulmaca</h1>
+    <p class="tagline">Türk trafik plakalarından ilham alan hızlı ve eğlenceli bir kelime oyunu. Plakanın harflerine uyan Türkçe kelimeyi bul, puanını topla, Türkiye sıralamasında yerini al.</p>
+    <div class="plate-demo">
+      <div class="plate">
+        <div class="strip"><span>TR</span><span>★</span></div>
+        <div class="body"><span>34</span><span class="mid">PLKLM</span><span>34</span></div>
+      </div>
+    </div>
+    <a class="cta" href="https://apps.apple.com/app/id6788534800">App Store'dan İndir</a>
+  </div>
+
+  <div class="wrap">
+    <div class="card">
+      <h2>Oyun Hakkında</h2>
+      <p>Her turda rastgele bir plaka belirir. Plakanın orta harflerine göre belirlenen kurala uygun bir Türkçe kelime bulmaya çalışırsın — 30 saniye süren hızlı turlarda hem hız hem kelime dağarcığın test edilir.</p>
+    </div>
+
+    <div class="card">
+      <h2>Özellikler</h2>
+      <ul class="features">
+        <li><span class="dot"></span>30 saniye süren hızlı turlar</li>
+        <li><span class="dot"></span>Her doğru kelimede puan + süre bonusu</li>
+        <li><span class="dot"></span>3 Joker hakkı ile plakayı değiştirebilme</li>
+        <li><span class="dot"></span>60.000'den fazla Türkçe kelime</li>
+        <li><span class="dot"></span>Türkiye geneli skor sıralaması</li>
+        <li><span class="dot"></span>Online 1v1 kapışma modu</li>
+        <li><span class="dot"></span>Onlarca farklı plaka tasarımı ve tema</li>
+        <li><span class="dot"></span>81 ilin plakasını bulma görevleri</li>
+      </ul>
+    </div>
+
+    <footer>
+      © 2026 Burak Güngör · Plakadan Kelime Bulmaca<br>
+      Destek: <a href="https://www.linkedin.com/in/burakgungor23/">LinkedIn</a>
+    </footer>
+  </div>
+</body>
+</html>
